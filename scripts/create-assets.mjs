@@ -55,7 +55,7 @@ const portrait=wrap(1080,1920,`
  ${txt(540,1625,street,35,'Cormorant Garamond','#714735','middle')}
  ${txt(540,1667,cityLine,35,'Cormorant Garamond','#714735','middle')}
  ${rule(175,1700,730)}
- ${txt(540,1748,'प्रगति एवं शिवम की शुभ सगाई के इस मंगल अवसर पर',31,'Noto Serif Devanagari','#754b36','middle')}
+ ${txt(540,1748,'शिवम एवं प्रगति की शुभ सगाई के इस मंगल अवसर पर',31,'Noto Serif Devanagari','#754b36','middle')}
  ${txt(540,1792,'आपकी गरिमामयी उपस्थिति एवं आशीर्वाद सादर प्रार्थनीय है।',31,'Noto Serif Devanagari','#754b36','middle')}
  ${txt(540,1846,'With love and blessings from both families',32,'Cormorant Garamond','#754b36','middle')}
  `);

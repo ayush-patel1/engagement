@@ -1,9 +1,9 @@
 {
   "couple": [
-    "Pragati",
-    "Shivam"
+    "Shivam",
+    "Pragati"
   ],
-  "hindiCouple": "प्रगति एवं शिवम",
+  "hindiCouple": "शिवम एवं प्रगति",
   "dateISO": "2027-03-07",
   "date": "Sunday, 7 March 2027",
   "dateHindi": "रविवार, 7 मार्च 2027",
@@ -14,7 +14,7 @@
   "mapsUrl": "https://share.google/xgtgKvFegXptSuhUj",
   "familyNames": null,
   "schedule": [],
-  "siteUrl": "https://pragati-shivam-engagement.crispearth4096.chatgpt.site",
+  "siteUrl": "https://shivam-pragati-engagement.vercel.app",
   "photographs": [
     "/assets/ring-exchange.webp"
   ],
@@ -23,5 +23,5 @@
   "portraitCard": "/assets/illustrated-card-11am.png",
   "timeHindi": "सुबह 11 बजे से",
   "startISO": "2027-03-07T11:00:00+05:30",
-  "invitationHindi": "प्रगति एवं शिवम की शुभ सगाई के इस मंगल अवसर पर आपकी गरिमामयी उपस्थिति एवं आशीर्वाद सादर प्रार्थनीय है।"
+  "invitationHindi": "शिवम एवं प्रगति की शुभ सगाई के इस मंगल अवसर पर आपकी गरिमामयी उपस्थिति एवं आशीर्वाद सादर प्रार्थनीय है।"
 }

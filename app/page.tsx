@@ -50,8 +50,8 @@ function calendarDownload(){
  const clean=(s:string)=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
  const start=new Date(event.startISO).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pragati Shivam//Engagement//EN','BEGIN:VEVENT','UID:pragati-shivam-'+event.dateISO.replaceAll('-','')+'@invitation','DTSTAMP:'+stamp,'DTSTART:'+start,'SUMMARY:'+clean(couple+' Engagement'),'LOCATION:'+clean(event.venue+', '+event.address),'DESCRIPTION:'+clean(event.time+' (IST). Directions: '+event.mapsUrl+' '+event.siteUrl),'END:VEVENT','END:VCALENDAR'].join('\r\n');
- const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Pragati-Shivam-Engagement.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shivam Pragati//Engagement//EN','BEGIN:VEVENT','UID:shivam-pragati-'+event.dateISO.replaceAll('-','')+'@invitation','DTSTAMP:'+stamp,'DTSTART:'+start,'SUMMARY:'+clean(couple+' Engagement'),'LOCATION:'+clean(event.venue+', '+event.address),'DESCRIPTION:'+clean(event.time+' (IST). Directions: '+event.mapsUrl+' '+event.siteUrl),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Shivam-Pragati-Engagement.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 function goToChapter(id:string){document.getElementById(id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}
 function GoNext({to,children}:{to:string,children:React.ReactNode}){
@@ -308,11 +308,11 @@ export default function Invitation(){
        <h2>Until we meet</h2><Flourish/>
        <p className="night-message">Your presence will make our beautiful beginning even more special.</p>
        <p className="hindi" lang="hi">आपकी उपस्थिति हमारे लिए अनमोल है।</p>
-       <button className={'diya-button '+(blessing?'is-lit':'')} onClick={()=>setBlessing(true)} disabled={blessing} aria-label={blessing?'Diya lit':'Light a diya for Pragati and Shivam'}><span className="diya-icon" aria-hidden="true"><i/><b/></span><span>{blessing?'A light for their new beginning':'Light a diya for the couple'}</span></button>
+       <button className={'diya-button '+(blessing?'is-lit':'')} onClick={()=>setBlessing(true)} disabled={blessing} aria-label={blessing?'Diya lit':'Light a diya for Shivam and Pragati'}><span className="diya-icon" aria-hidden="true"><i/><b/></span><span>{blessing?'A light for their new beginning':'Light a diya for the couple'}</span></button>
        {blessing&&<p className="blessing-thanks" role="status" lang="hi">शुभ आशीर्वाद के लिए धन्यवाद।</p>}
        <div className="share-actions">
         <a href={'https://wa.me/?text='+encodeURIComponent(shareMessage())} className="button-gold" target="_blank" rel="noopener noreferrer"><Icon name="share"/> Share on WhatsApp</a>
-        <a className="button-night" href={event.portraitCard} download="Pragati-Shivam-Engagement.png"><Icon name="download"/> Save invitation card</a>
+        <a className="button-night" href={event.portraitCard} download="Shivam-Pragati-Engagement.png"><Icon name="download"/> Save invitation card</a>
         <button className="button-night" onClick={copy}><Icon name="copy"/> Copy invitation details</button>
        </div>
        <button className="replay-link" onClick={replay}>Experience the journey again</button>
