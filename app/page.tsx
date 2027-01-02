@@ -158,17 +158,16 @@ function RiverJourney({ready}:{ready:boolean}){
   gsap.registerPlugin(ScrollTrigger);
   const el=ref.current;el.classList.add('river-motion');
   const ctx=gsap.context(()=>{
-   gsap.set('.river-vessel',{xPercent:-50,yPercent:-83,left:'49%',top:'83%',scale:1.14,rotation:-3});
-   gsap.set('.river-wake',{opacity:.55,scaleX:.8});
-   const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:el,start:'top top',end:'bottom bottom',pin:'.river-stage',pinType:'fixed',pinSpacing:false,scrub:.65,anticipatePin:1,invalidateOnRefresh:true}});
-   tl.to('.river-vessel',{left:'68%',top:'77%',scale:.88,rotation:1,duration:.42},0)
-     .to('.river-vessel',{left:'82%',top:'66.5%',scale:.38,rotation:-1,duration:.58},.42)
-     .to('.river-wake',{opacity:.87,scaleX:1.35,duration:.42},0)
-     .to('.river-wake',{opacity:.2,scaleX:.7,duration:.58},.42)
+   const stage=el.querySelector<HTMLElement>('.river-stage')!;
+   const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{
+    trigger:el,start:'top top',end:()=>'+='+Math.max(1,el.offsetHeight-stage.offsetHeight),
+    scrub:.3,invalidateOnRefresh:true
+   }});
+   tl.fromTo('.river-vessel',{'--sail':0},{'--sail':1,duration:1},0)
      .to('.river-intro',{y:-22,opacity:0,duration:.26},.24)
      .fromTo('.river-arrival',{y:24,opacity:0},{y:0,opacity:1,duration:.34},.62)
      .to('.river-progress-fill',{scaleX:1,duration:1},0)
-     .to('.river-lanterns',{yPercent:-15,xPercent:-12,opacity:.85,duration:1},0);
+     .to('.river-lanterns',{opacity:.85,duration:1},0);
 
    return()=>tl.kill()
   },el);
