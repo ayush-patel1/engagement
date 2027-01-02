@@ -1,6 +1,7 @@
 'use client';
 
-import {useEffect, useRef, useState, type CSSProperties, type PointerEvent} from 'react';
+import {useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent} from 'react';
+import Fireworks from './Fireworks';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import event from '../invitation.json';
@@ -209,6 +210,9 @@ export default function Invitation(){
  const [toast,setToast]=useState('');
  const [gallery,setGallery]=useState(false);
  const [blessing,setBlessing]=useState(false);
+ const [showSky,setShowSky]=useState(false);
+ const launch=useRef<HTMLButtonElement>(null);
+ const dismissSky=useCallback(()=>{setShowSky(false);launch.current?.focus({preventScroll:true})},[]);
  const audio=useRef<HTMLAudioElement>(null);
  const musicOptOut=useRef(false);
  const closeGallery=useRef<HTMLButtonElement>(null);
@@ -302,13 +306,13 @@ export default function Invitation(){
       <GoNext to="night">Follow the lanterns</GoNext>
     </section>
     <section className="chapter night-chapter" id="night">
-      <div className={'blessing-flight '+(blessing?'lit':'')} aria-hidden="true">{[0,1,2,3,4,5,6].map((n)=><span key={n} style={{'--i':n} as CSSProperties}><i/><b/></span>)}</div>
+
       <div className="night-copy chapter-copy chapter-reveal">
        <Monogram/><p className="eyebrow">Under the same sky</p>
        <h2>Until we meet</h2><Flourish/>
        <p className="night-message">Your presence will make our beautiful beginning even more special.</p>
        <p className="hindi" lang="hi">आपकी उपस्थिति हमारे लिए अनमोल है।</p>
-       <button className={'diya-button '+(blessing?'is-lit':'')} onClick={()=>setBlessing(true)} disabled={blessing} aria-label={blessing?'Diya lit':'Light a diya for Pragati and Shivam'}><span className="diya-icon" aria-hidden="true"><i/><b/></span><span>{blessing?'A light for their new beginning':'Light a diya for the couple'}</span></button>
+       <button ref={launch} className="diya-button" onClick={()=>{setBlessing(true);setShowSky(true)}}><span aria-hidden="true" style={{fontSize:'1.4rem'}}>✧</span>{blessing?'Launch fireworks again':'Light up the sky'}</button>
        {blessing&&<p className="blessing-thanks" role="status" lang="hi">शुभ आशीर्वाद के लिए धन्यवाद।</p>}
        <div className="share-actions">
         <a href={'https://wa.me/?text='+encodeURIComponent(shareMessage())} className="button-gold" target="_blank" rel="noopener noreferrer"><Icon name="share"/> Share on WhatsApp</a>
@@ -323,6 +327,7 @@ export default function Invitation(){
   {gate&&<RibbonGate guest={guest} onFinish={finish} onReveal={startMusic}/>}
   {opened&&!gallery&&<button className={'music-control '+(active===scenes.length-1?'music-night':'')} aria-label={playing?'Mute music':'Play music'} aria-pressed={playing} onClick={toggleMusic}><Icon name={playing?'music':'mute'}/><span>{playing?'Music on':'Music off'}</span></button>}
   {gallery&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Engagement portrait" onClick={close}><button ref={closeGallery} aria-label="Close portrait" onClick={close}><Icon name="close"/></button><img src={event.photographs[0]} alt="Pragati and Shivam exchanging rings" onClick={e=>e.stopPropagation()}/></div>}
+  {showSky&&<Fireworks names={couple} close={dismissSky}/>}
   {toast&&<div role="status" className="toast">{toast}</div>}
  </>
 }
