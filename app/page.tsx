@@ -315,7 +315,6 @@ export default function Invitation(){
        <button ref={launch} className="diya-button" onClick={()=>{setBlessing(true);setShowSky(true)}}><span aria-hidden="true" style={{fontSize:'1.4rem'}}>✧</span>{blessing?'Launch fireworks again':'Light up the sky'}</button>
        {blessing&&<p className="blessing-thanks" role="status" lang="hi">शुभ आशीर्वाद के लिए धन्यवाद।</p>}
        <div className="share-actions">
-        <a href={'https://wa.me/?text='+encodeURIComponent(shareMessage())} className="button-gold" target="_blank" rel="noopener noreferrer"><Icon name="share"/> Share on WhatsApp</a>
         <a className="button-night" href={event.portraitCard} download="Shivam-Pragati-Engagement.png"><Icon name="download"/> Save invitation card</a>
         <button className="button-night" onClick={copy}><Icon name="copy"/> Copy invitation details</button>
        </div>
