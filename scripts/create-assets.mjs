@@ -18,25 +18,27 @@ const venue=cfg.venue;
 const [street,city]=cfg.address.split(', Varanasi, ');
 const cityLine='Varanasi, '+city;
 const time=cfg.time;
-const og=wrap(1200,630,`
- <image href="${rings}" xlink:href="${rings}" x="0" y="0" width="1200" height="630" preserveAspectRatio="xMidYMid slice" opacity=".13"/>
- <rect x="19" y="19" width="1162" height="592" fill="none" stroke="#b69060" stroke-width="2"/>
- <rect x="27" y="27" width="1146" height="576" fill="none" stroke="#d3ad7d"/>
- <rect x="810" y="42" width="324" height="546" rx="4" fill="#fff1de" stroke="#b48956" stroke-width="2"/>
- ${img(couple,821.3359375,50,301.328125,532)}
- ${txt(68,87,'सगाई समारोह',34,'Noto Serif Devanagari','#884c3a')}
- ${txt(68,129,'ENGAGEMENT INVITATION',22,'Cormorant Garamond','#8a5941','start','letter-spacing="3"')}
- ${rule(68,148,645)}
- ${txt(68,223,cfg.couple[0]+' &',77,'Great Vibes','#9c612d')}
- ${txt(68,301,cfg.couple[1],82,'Great Vibes','#9c612d')}
- ${txt(68,365,date,37,'Cormorant Garamond','#6c4435')}
- ${txt(68,403,time,31,'Cormorant Garamond','#754b36')}
- ${txt(68,443,venue,33,'Cormorant Garamond','#754b36')}
-  ${txt(68,474,street,27)}
- ${txt(68,501,cityLine,27)}
- ${rule(68,518,645)}
- ${txt(68,552,'सादर आमंत्रण',27,'Noto Serif Devanagari','#774c37')}
- ${txt(68,580,'With love and blessings from both families',25,'Cormorant Garamond','#754b36')}
+const og=wrap(1200,1000,`
+ <rect x="20" y="20" width="1160" height="960" rx="20" fill="none" stroke="#b4864e" stroke-width="3"/>
+ <rect x="30" y="30" width="1140" height="940" rx="14" fill="none" stroke="#cc9e68" stroke-width="1.5"/>
+ <rect x="694" y="88" width="450" height="824" rx="220" fill="#fff9ed" stroke="#b7884c" stroke-width="2"/>
+ <rect x="695" y="305" width="448" height="606" fill="#fff9ed"/>
+ <path d="M694 305V912H1144V305" fill="none" stroke="#b7884c" stroke-width="2"/>
+ <clipPath id="arch"><path d="M706 900V313a213 213 0 0 1 426 0V900Z"/></clipPath>
+ <g clip-path="url(#arch)">${img(couple,706,100,426,800)}</g>
+ ${img(ganesha,306,43,116,108)}
+ ${txt(364,189,'श्री गणेशाय नमः',39,'Noto Serif Devanagari','#87432d','middle')}
+ ${rule(125,220,478)}
+ ${txt(364,286,'शुभ सगाई समारोह',53,'Noto Serif Devanagari','#743329','middle')}
+ ${txt(364,423,cfg.couple[0]+' &',119,'Great Vibes','#894017','middle')}
+ ${txt(364,545,cfg.couple[1],124,'Great Vibes','#894017','middle')}
+ ${rule(125,583,478)}
+ ${txt(364,646,date,55,'Cormorant Garamond','#532719','middle','font-weight="bold"')}
+ ${txt(364,707,time,49,'Cormorant Garamond','#733621','middle','font-weight="bold"')}
+ ${txt(364,776,venue,49,'Cormorant Garamond','#532719','middle','font-weight="bold"')}
+ ${txt(364,832,street.replace(/, Baragaon$/, ''),41,'Cormorant Garamond','#532719','middle','font-weight="bold"')}
+ ${txt(364,878,'Baragaon, Varanasi',41,'Cormorant Garamond','#532719','middle','font-weight="bold"')}
+ ${txt(364,924,cityLine.replace('Varanasi, ',''),40,'Cormorant Garamond','#532719','middle','font-weight="bold"')}
  `);
 const portrait=wrap(1080,1920,`
  <rect x="28" y="28" width="1024" height="1864" fill="none" stroke="#b78e5e" stroke-width="2.8"/>
@@ -63,4 +65,5 @@ for(const [file,svg] of (process.argv.includes('--card-only')?[['photo-card',por
  fs.writeFileSync(tmp+'/'+file+'.svg',svg);
  execFileSync('inkscape',[tmp+'/'+file+'.svg','--export-type=png','--export-filename='+dir+file+'.png'],{stdio:'inherit'});
 }
+if(!process.argv.includes('--card-only')) execFileSync('magick',[dir+'photo-preview.png','-strip','-quality','90',dir+'invitation-preview.jpg']);
 fs.rmSync(tmp,{recursive:true,force:true});
