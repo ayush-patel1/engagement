@@ -5,7 +5,7 @@
 @font-face{font-family:Devanagari;src:url('/assets/hindi.woff') format('woff');font-display:swap}
 :root{--ink:#613a35;--wine:#793e45;--gold:#a66f44;--cream:#fff6e5;--script:GreatVibes,'Brush Script MT',cursive;--serif:Cormorant,Georgia,serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-gutter:stable;overflow-x:hidden;overscroll-behavior-x:none}
+html{scroll-behavior:smooth;overflow-x:hidden;overscroll-behavior-x:none}
 body{margin:0;background:#f2d7c2;color:var(--ink);font:1.25rem/1.46 var(--serif);overflow-x:clip}
 button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}button:disabled{cursor:default}
@@ -697,3 +697,6 @@ html:has(.ribbon-gate){scroll-behavior:auto!important;scroll-snap-type:none!impo
  .gate-text h1{font-size:clamp(2.6rem,7.4svh,3.35rem);margin-top:6px}
  .dawn-copy .subtitle{font-size:1.24rem}
 }
+
+html,body{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
