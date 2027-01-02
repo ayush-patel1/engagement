@@ -211,7 +211,17 @@ export default function Invitation(){
  const [blessing,setBlessing]=useState(false);
  const [showSky,setShowSky]=useState(false);
  const launch=useRef<HTMLButtonElement>(null);
- const dismissSky=useCallback(()=>{setShowSky(false);launch.current?.focus({preventScroll:true})},[]);
+ const fireworksAudio=useRef<HTMLAudioElement>(null);
+ function launchFireworks(){
+  setBlessing(true);
+  setShowSky(true);
+  const fx=fireworksAudio.current;
+  if(!fx||musicOptOut.current||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  fx.currentTime=0;
+  fx.volume=.74;
+  void fx.play().catch(()=>{ /* Keep the visual effect if audio is unavailable. */ });
+ }
+ const dismissSky=useCallback(()=>{fireworksAudio.current?.pause();setShowSky(false);launch.current?.focus({preventScroll:true})},[]);
  const audio=useRef<HTMLAudioElement>(null);
  const musicOptOut=useRef(false);
  const closeGallery=useRef<HTMLButtonElement>(null);
@@ -252,12 +262,13 @@ export default function Invitation(){
  },[opened]);
  function finish(details=false){const root=document.documentElement;const previous=root.style.scrollBehavior;root.style.scrollBehavior='auto';window.scrollTo(0,0);document.body.style.overflow='';setOpened(true);requestAnimationFrame(()=>requestAnimationFrame(()=>{ScrollTrigger.refresh();const destination=details?document.getElementById('venue')?.offsetTop??0:0;window.scrollTo(0,destination);requestAnimationFrame(()=>{window.scrollTo(0,destination);root.style.scrollBehavior=previous})}))}
  async function startMusic(){if(!audio.current||musicOptOut.current||playing)return;try{audio.current.volume=.34;await audio.current.play();setPlaying(true)}catch{/* A browser may require the separate music button. */}}
- async function toggleMusic(){if(!audio.current)return;if(playing){musicOptOut.current=true;audio.current.pause();setPlaying(false)}else{musicOptOut.current=false;try{audio.current.volume=.34;await audio.current.play();setPlaying(true)}catch{setToast('Music could not play. Please try again.')}}}
+ async function toggleMusic(){if(!audio.current)return;if(playing){musicOptOut.current=true;fireworksAudio.current?.pause();audio.current.pause();setPlaying(false)}else{musicOptOut.current=false;try{audio.current.volume=.34;await audio.current.play();setPlaying(true)}catch{setToast('Music could not play. Please try again.')}}}
  async function copy(){try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(shareMessage());else throw Error()}catch{const t=document.createElement('textarea');t.value=shareMessage();t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok){setToast('Could not copy. Please use WhatsApp sharing.');return}}setToast('Invitation details copied')}
  function close(){setGallery(false);setTimeout(()=>galleryTrigger.current?.focus(),0)}
  function replay(){window.history.replaceState(null,'',window.location.pathname+window.location.search);window.scrollTo({top:0,behavior:'instant'});setOpened(false);setActive(0);setBlessing(false);activeRef.current=0}
  const gate=!opened;
  return <>
+  <audio ref={fireworksAudio} src="/assets/fireworks.mp3" preload="auto" aria-hidden="true"/>
   <audio ref={audio} src={event.music} preload="none" loop aria-hidden="true"/>
   <WorldCamera active={scenes[active].id==='venue' ? scenes.findIndex(scene=>scene.id==='river') : active}/>
   <main className="valley-story" inert={gate||gallery}>
@@ -323,7 +334,7 @@ export default function Invitation(){
        <h2>Until we meet</h2><Flourish/>
        <p className="night-message">Your presence will make our beautiful beginning even more special.</p>
        <p className="hindi" lang="hi">आपकी उपस्थिति हमारे लिए अनमोल है।</p>
-       <button ref={launch} className="diya-button" onClick={()=>{setBlessing(true);setShowSky(true)}}><span aria-hidden="true" style={{fontSize:'1.4rem'}}>✧</span>{blessing?'Launch fireworks again':'Light up the sky'}</button>
+       <button ref={launch} className="diya-button" onClick={launchFireworks}><span aria-hidden="true" style={{fontSize:'1.4rem'}}>✧</span>{blessing?'Launch fireworks again':'Light up the sky'}</button>
        {blessing&&<p className="blessing-thanks" role="status" lang="hi">शुभ आशीर्वाद के लिए धन्यवाद।</p>}
        <div className="share-actions">
         <a className="button-night" href={event.portraitCard} download="Pragati-Shivam-Engagement.png"><Icon name="download"/> Save invitation card</a>
