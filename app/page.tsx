@@ -54,7 +54,7 @@ function calendarDownload(){
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shivam Pragati//Engagement//EN','BEGIN:VEVENT','UID:shivam-pragati-'+event.dateISO.replaceAll('-','')+'@invitation','DTSTAMP:'+stamp,'DTSTART:'+start,'SUMMARY:'+clean(couple+' Engagement'),'LOCATION:'+clean(event.venue+', '+event.address),'DESCRIPTION:'+clean(event.time+' (IST). Directions: '+event.mapsUrl+' '+event.siteUrl),'END:VEVENT','END:VCALENDAR'].join('\r\n');
  const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='Shivam-Pragati-Engagement.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
-function goToChapter(id:string){document.getElementById(id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}
+function goToChapter(id:string){document.getElementById(id)?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start',inline:'nearest'})}
 function GoNext({to,children}:{to:string,children:React.ReactNode}){
  return <a href={'#'+to} className="next-chapter" onClick={e=>{e.preventDefault();goToChapter(to)}}><span>{children}</span><Icon name="next"/></a>
 }
@@ -114,6 +114,7 @@ function PromiseChapter({ready}:{ready:boolean}){
  useEffect(()=>{
   if(!ready||!ref.current||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
   const el=ref.current;el.classList.add('motion-enabled');
   const ctx=gsap.context(()=>{
    const mm=gsap.matchMedia();
@@ -168,7 +169,7 @@ function RiverJourney({ready}:{ready:boolean}){
      .fromTo('.river-arrival',{y:24,opacity:0},{y:0,opacity:1,duration:.34},.62)
      .to('.river-progress-fill',{scaleX:1,duration:1},0)
      .to('.river-lanterns',{yPercent:-15,xPercent:-12,opacity:.85,duration:1},0);
-   gsap.fromTo(document.querySelector('.camera-river img'),{scale:1.015,xPercent:0},{scale:1.12,xPercent:-3.5,ease:'none',scrollTrigger:{trigger:el,start:'top top',end:'bottom bottom',scrub:.8}});
+
    return()=>tl.kill()
   },el);
   return()=>{ctx.revert();el.classList.remove('river-motion')}
@@ -235,7 +236,7 @@ export default function Invitation(){
   gsap.registerPlugin(ScrollTrigger);
   const ctx=gsap.context(()=>{
    gsap.utils.toArray<HTMLElement>('.chapter-reveal').forEach(el=>gsap.fromTo(el,{y:30,opacity:.30},{y:0,opacity:1,duration:1.05,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
-   gsap.to('.dawn-petals',{yPercent:18,rotation:6,ease:'none',scrollTrigger:{trigger:'#dawn',start:'top top',end:'bottom top',scrub:1}})
+   gsap.to('.dawn-petals',{yPercent:18,ease:'none',scrollTrigger:{trigger:'#dawn',start:'top top',end:'bottom top',scrub:1}})
   });
   return()=>ctx.revert()
  },[opened]);
