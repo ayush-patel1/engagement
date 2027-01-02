@@ -679,7 +679,7 @@ html:has(.ribbon-gate){scroll-behavior:auto!important;scroll-snap-type:none!impo
 .gate-open,.gate-open:hover{color:#542137;background:#fff4df;border:1px solid #efc899;text-shadow:none;box-shadow:0 3px 16px #38122a42;border-radius:40px;font:normal 1rem/1.3 Georgia,serif;text-transform:none;letter-spacing:.015em;padding:11px 23px}
 .gate-skip{font:normal .94rem/1.3 Georgia,serif;color:white;text-shadow:0 1px 4px #2f0717;opacity:1}
 .dawn-copy{isolation:isolate;filter:none;color:#411e21}
-.dawn-copy::before{content:"";position:absolute;z-index:-1;inset:-10% -4%;background:#fff5e6ed;border-radius:24%;filter:blur(24px);pointer-events:none}
+.dawn-copy::before{content:"";position:absolute;z-index:-1;inset:-10% -4%;background:#ffefd9bf;border-radius:24%;filter:blur(24px);pointer-events:none}
 .dawn-copy h1,.dawn-copy h1 em{color:#622136}
 .dawn-copy .eyebrow,.dawn-copy .blessing,.dawn-copy .guest-intro{color:#562331}
 .dawn-copy .eyebrow{font-size:clamp(.8rem,1.1vw,.98rem);letter-spacing:.12em}
