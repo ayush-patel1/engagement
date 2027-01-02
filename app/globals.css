@@ -654,3 +654,12 @@ html:has(.ribbon-gate){scroll-behavior:auto!important;scroll-snap-type:none!impo
   .venue-chapter {padding: 86px 18px max(36px, calc(26px + env(safe-area-inset-bottom))); gap: 18px}
   .venue-chapter > .venue-letter {max-width: 430px; width: 100%}
 }
+
+.sky-show{position:fixed;inset:0;width:100%;height:100%;z-index:9999;border:0;padding:0;overflow:hidden;color:#ffedcc;background:linear-gradient(#0b092784,#1e123975 53%,#200d26d6),url('/assets/valley/night.webp') center/cover;animation:sky-entry .35s ease-out both;touch-action:none}
+.sky-show canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sky-close{position:absolute;right:16px;top:max(18px,env(safe-area-inset-top));font:28px/42px Georgia;width:44px;border-radius:50%;border:1px solid #ffe1ad75;background:#170c282e}
+.sky-caption{position:absolute;top:65%;left:0;width:100%;padding:0 10px;text-align:center;text-shadow:0 2px 14px #230729;animation:sky-entry .75s .35s both}
+.sky-caption span{display:block;font:clamp(34px,min(12vw,11vh),98px)/1.36 var(--script)}
+.sky-caption small{display:block;margin-top:8px;font:clamp(15px,3.9vw,24px)/1.6 Devanagari,serif}
+@keyframes sky-entry{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sky-show,.sky-caption{animation:none}.sky-show:before{content:"✧  ✦  ♡  ✦  ✧";font-size:2rem}}
