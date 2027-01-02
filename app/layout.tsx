@@ -3,13 +3,13 @@ import event from '../invitation.json';
 import './globals.css';
 
 const title = 'Shivam & Pragati | सगाई समारोह';
-const description = event.date + ' • ' + event.time + ' • ' + event.venue + ', ' + event.address + '. सादर आमंत्रण।';
+const description = '7 March 2027 · 11 AM onwards · '+event.venue+', Varanasi';
 export const metadata: Metadata = {
   metadataBase: new URL(event.siteUrl),
   title, description,
   alternates: { canonical: event.siteUrl },
-  openGraph: { title, description, url: event.siteUrl, type: 'website', images: [{ url: event.ogImage + '?v=7', width: 1200, height: 630, alt: 'Shivam and Pragati engagement invitation — ' + event.date + ', ' + event.time + ', ' + event.venue }] },
-  twitter: { card: 'summary_large_image', title, description, images: [event.ogImage + '?v=7'] }
+  openGraph: { title, description, url: event.siteUrl, type: 'website', images: [{ url: event.ogImage, width: 1200, height: 1000, type: 'image/jpeg', alt: 'Shivam and Pragati engagement invitation — ' + event.date + ', ' + event.time + ', ' + event.venue }] },
+  twitter: { card: 'summary_large_image', title, description, images: [event.ogImage] }
 };
 export default function RootLayout({ children }: Readonly<{children: React.ReactNode}>) {
   return <html lang="en"><body>{children}</body></html>;

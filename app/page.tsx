@@ -27,9 +27,9 @@ const shareMessage=()=>[
  '📅 दिनांक: '+event.dateHindi,
  '🕒 समय: '+event.timeHindi+' ('+event.time+')',
  '📍 स्थान: '+event.venue+' — '+event.address,
- 'Google Maps: '+event.mapsUrl,
  '💌 सम्पूर्ण निमंत्रण पत्र देखने के लिए नीचे दिए गए लिंक पर क्लिक करें।',
- event.siteUrl,
+ event.siteUrl+'/?invite=7march',
+ 'Google Maps: '+event.mapsUrl,
  'स्नेह सहित, '+(event.familyNames||'दोनों परिवार')
 ].join('\n\n');
 function Names(){return <>{event.couple[0]} <em>&amp;</em> {event.couple[1]}</>}
