@@ -751,3 +751,23 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
  .river-intro .flourish,.river-arrival .flourish{display:none}
 }
 @media(prefers-reduced-motion:reduce){.river-vessel{--sail:.55;scale:1}.boat-bob,.river-wake i{animation:none}}
+
+/* A visual tap cue for the fireworks, independent of the caption. */
+.sky-launch.diya-button{
+ max-width:100%;min-height:62px;padding:6px 13px;gap:10px;
+ background:linear-gradient(125deg,#792f4b,#461b37);border:2px solid #ffd594;
+ color:#fff8e6;box-shadow:0 0 0 4px #ffcd8021,0 5px 18px #18091561;
+ font-size:clamp(.92rem,3.9vw,1.06rem);cursor:pointer;touch-action:manipulation
+}
+.sky-launch svg{flex:none;pointer-events:none}
+.sky-launch .burst-symbol{width:36px;height:36px}
+.sky-launch .tap-symbol{width:41px;height:45px;overflow:visible}
+.sky-launch:focus-visible{outline:3px solid white;outline-offset:5px}
+.sky-launch:active{background:#883449}
+@media(max-width:360px){.sky-launch.diya-button{gap:6px;padding-inline:8px;font-size:.86rem}}
+@media(prefers-reduced-motion:no-preference){
+ .sky-launch .tap-hand{animation:sky-tap 2s ease-in-out infinite}
+ .sky-launch .tap-ripple{transform-origin:20px 15px;animation:sky-ripple 2s ease-out infinite}
+}
+@keyframes sky-tap{0%,60%,100%{transform:translate(3px,5px)}25%,36%{transform:translate(0,0)}}
+@keyframes sky-ripple{0%,22%{transform:scale(.6);opacity:0}26%{opacity:1}60%,100%{transform:scale(1.45);opacity:0}}
