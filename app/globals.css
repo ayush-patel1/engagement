@@ -98,7 +98,7 @@ h1 em,h2 em,.night-names em{font-style:normal;font-size:.68em;color:#a36e49}
 .countdown span{font:400 .72rem Georgia,serif;margin-top:5px}
 .date-insert .micro{margin-top:9px}
 .portrait-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-content:center;gap:clamp(18px,4vw,70px);width:min(1090px,100%)}
-.portrait-frame{position:relative;border:1px solid #b58a5b;background:#fff5e1;padding:7px;outline:1px solid #e4bd8f;outline-offset:5px;height:auto;width:min(100%,66svh,510px);min-width:0;aspect-ratio:9/10;margin:auto;box-shadow:0 18px 40px #39201062;border-radius:4px;overflow:hidden;cursor:zoom-in}
+.portrait-frame{position:relative;border:1px solid #b58a5b;background:#fff5e1;padding:7px;outline:1px solid #e4bd8f;outline-offset:5px;height:auto;width:min(84%,55svh,420px);min-width:0;aspect-ratio:9/10;margin:auto;box-shadow:0 18px 40px #39201062;border-radius:4px;overflow:hidden;cursor:zoom-in}
 .portrait-frame img{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:cover;object-position:50% 60%;border-radius:0}
 .portrait-zoom{position:absolute;top:14px;right:14px;width:32px;height:32px;display:grid;place-items:center;background:#fff5e6ed;color:#713e2e;font-size:0;box-shadow:0 1px 6px #381a1430}
 .portrait-zoom::before{content:"⤢";font:20px/1 sans-serif}
@@ -199,7 +199,7 @@ h1 em,h2 em,.night-names em{font-style:normal;font-size:.68em;color:#a36e49}
  .date-insert .flourish{margin:8px auto}.date-number strong{font-size:6.65rem;line-height:1.04;margin-bottom:0}.date-number span:last-child{font-size:1.7rem}
  .date-hindi{margin-top:6px;font-size:.98rem}.countdown-label{margin-top:12px;font-size:.72rem}.countdown{margin:7px 0 14px}.countdown strong{font-size:2.3rem}
  .portrait-chapter{padding-top:80px;padding-bottom:120px}.portrait-layout{display:flex;flex-direction:column;gap:17px}
- .portrait-frame{width:min(100%,440px);height:auto;flex-shrink:0}
+ .portrait-frame{width:min(80%,36svh,340px);height:auto;flex-shrink:0}
  .portrait-letter{padding:17px 17px 20px;max-width:440px}
  .portrait-letter .flourish{margin:6px auto;display:flex}.portrait-letter h2{font-size:1.9rem;margin:3px 0 7px}.portrait-letter p.hindi{font-size:1.04rem;margin-top:8px}
  .portrait-letter .english-letter{font-size:1.15rem;margin:12px 0}
