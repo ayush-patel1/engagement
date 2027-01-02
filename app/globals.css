@@ -710,7 +710,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
  mask-image:linear-gradient(transparent,#000 6%,#000 95%,transparent)
 }
 .river-vessel{
- --sail:0;--start:47%;--travel:31%;
+ --sail:0;--start:49%;--travel:29%;
  left:calc(var(--start) + var(--travel) * var(--sail));
  top:72%;width:min(32vw,43svh,460px);aspect-ratio:2/1;
  transform:translate(-50%,-91%);transform-origin:50% 91%;will-change:left;
@@ -731,11 +731,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .river-wake i:nth-child(3){top:4%;left:10%;right:10%;animation-delay:-1.86s}
 @keyframes stern-ripples{0%{transform:translate(2%,0) scaleX(.84);opacity:0}22%{opacity:.95}100%{transform:translate(-20%,160%) scaleX(1.12);opacity:0}}
 @media(max-aspect-ratio:1/1){
- .river-vessel{--start:50%;--travel:24%;width:min(45vw,30svh);top:72%}
+ .river-vessel{--start:52%;--travel:22%;width:min(44vw,30svh);top:72%}
  .river-intro,.river-arrival{top:12%}
 }
 @media(max-aspect-ratio:1/2){
- .river-vessel{--start:43%;--travel:29%;width:51vw;top:73%}
+ .river-vessel{--start:50%;--travel:24%;width:46vw;top:72%}
 }
 @media(max-height:720px){.river-stage .river-controls{bottom:max(12px,env(safe-area-inset-bottom))}}
 @media(max-height:570px){
