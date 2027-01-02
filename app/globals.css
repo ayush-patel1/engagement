@@ -5,7 +5,7 @@
 @font-face{font-family:Devanagari;src:url('/assets/hindi.woff') format('woff');font-display:swap}
 :root{--ink:#613a35;--wine:#793e45;--gold:#a66f44;--cream:#fff6e5;--script:GreatVibes,'Brush Script MT',cursive;--serif:Cormorant,Georgia,serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;overflow-x:hidden;overscroll-behavior-x:none}
 body{margin:0;background:#f2d7c2;color:var(--ink);font:1.25rem/1.46 var(--serif);overflow-x:clip}
 button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}button:disabled{cursor:default}
@@ -25,13 +25,13 @@ h1 em,h2 em,.night-names em{font-style:normal;font-size:.68em;color:#a36e49}
 .button-outline:hover:not(:disabled){background:#f5ddc8;transform:translateY(-1px)}.button-outline:disabled{opacity:.65}
 .button-gold{background:#e4bb8a;color:#4c2a2c;border-color:#ebcc9e;font-weight:500}.button-gold:hover{background:#f2d6b0}
 .button-night{background:#342c47c7;color:#ffedda;border-color:#d5ac7f94}.button-night:hover{background:#614354}
-.valley-story{position:relative;z-index:2}
+.valley-story{position:relative;z-index:2;max-width:100%;overflow-x:clip;touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
 .world-camera{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#d7b4a4;isolation:isolate}
-.camera-layer{position:absolute;inset:-5%;opacity:0;will-change:transform,opacity;transition:opacity .95s ease-in-out,transform 1.55s cubic-bezier(.22,.65,.31,1);transform:scale(1.24) translate3d(0,8%,0)}
+.camera-layer{position:absolute;inset:-5%;opacity:0;will-change:transform,opacity;transition:opacity .95s ease-in-out,transform 1.55s cubic-bezier(.22,.65,.31,1);transform:scale(1.01) translate3d(0,2%,0)}
 .camera-layer img{height:100%;width:100%;object-fit:cover;object-position:50% 42%}
-.camera-layer.is-past{transform:scale(1.15) translate3d(-4%,-9%,0)}
+.camera-layer.is-past{transform:scale(1.01) translate3d(0,-2%,0)}
 .camera-layer.is-active{opacity:1;transform:scale(1.01) translate3d(0,0,0)}
-.camera-dawn img{object-position:center 37%}.camera-promise img{object-position:50% 44%}.camera-date img{object-position:55% 52%}.camera-portrait img{object-position:40% 58%}.camera-venue img{object-position:60% 46%}.camera-night img{object-position:50% 47%}
+.camera-dawn img{object-position:center 37%}.camera-promise img{object-position:50% 44%}.camera-date img{object-position:50% 52%}.camera-portrait img{object-position:40% 58%}.camera-venue img{object-position:60% 46%}.camera-night img{object-position:50% 47%}
 .camera-wash{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#f8daca15,#fff0d965 28%,#f8daca00 60%);transition:background .9s}
 .scene-dawn .camera-wash{background:radial-gradient(ellipse at 50% 24%,#fff5e6cf 0%,#fff0db70 29%,transparent 54%),linear-gradient(0deg,#512e2e4a,transparent 20%)}
 .scene-promise .camera-wash{background:radial-gradient(ellipse at 50% 39%,#fce1c0c9 0%,#ffe8ce70 26%,transparent 62%)}
@@ -42,10 +42,10 @@ h1 em,h2 em,.night-names em{font-style:normal;font-size:.68em;color:#a36e49}
 .vine{position:absolute;z-index:3;width:clamp(150px,22vw,320px);filter:drop-shadow(3px 6px 10px #41281d2d);opacity:.87;transition:transform 1.55s cubic-bezier(.2,.65,.31,1),opacity .8s}
 .vine-left{left:-45px;top:-55px;transform:translate3d(0,0,0) rotate(-5deg)}
 .vine-right{right:-75px;top:-33px;transform:scaleX(-1) rotate(-13deg)}
-.scene-promise .vine-left{transform:translate3d(-19%,15%,0) rotate(9deg)}.scene-promise .vine-right{transform:translate3d(12%,-12%,0) scaleX(-1) rotate(4deg)}
-.scene-date .vine-left{transform:translate3d(-10%,35%,0) rotate(-18deg)}.scene-date .vine-right{transform:translate3d(18%,25%,0) scaleX(-1)}
-.scene-portrait .vine-left{transform:translate3d(-20%,-12%,0) rotate(3deg)}.scene-portrait .vine-right{transform:translate3d(29%,26%,0) scaleX(-1) rotate(12deg)}
-.scene-venue .vine{opacity:.46}.scene-venue .vine-left{transform:translate3d(-13%,17%,0)}.scene-venue .vine-right{transform:translate3d(16%,20%,0) scaleX(-1)}
+
+
+
+.scene-venue .vine{opacity:.46}
 .scene-night .vine{opacity:.19;filter:brightness(.55)}
 .fireflies{position:absolute;inset:0;z-index:4;opacity:0;transition:opacity .7s}
 .scene-venue .fireflies{opacity:.55}.scene-night .fireflies{opacity:1}
@@ -222,9 +222,9 @@ h1 em,h2 em,.night-names em{font-style:normal;font-size:.68em;color:#a36e49}
 /* The river is a full-screen, scroll-driven voyage. The hull, water, ripples,
    reflections, lights and camera each travel independently. */
 .scene-river .camera-wash{background:linear-gradient(180deg,#eed0c525,#f9dec332 35%,transparent 58%,#301e342e)}
-.camera-river img{object-position:54% 50%;will-change:transform}
-.scene-river .vine{opacity:.31;transform:translateY(-12%) scale(.88)}
-.scene-river .vine-right{transform:translateX(30%) scaleX(-1) scale(.88)}
+.camera-river img{object-position:50% 50%;will-change:transform}
+.scene-river .vine{opacity:.31}
+
 .scene-river .fireflies{opacity:.59}
 .river-chapter{display:block;padding:0;height:100svh;min-height:0}
 .river-chapter.river-motion{height:210svh}
