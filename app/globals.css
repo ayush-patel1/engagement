@@ -701,14 +701,19 @@ html:has(.ribbon-gate){scroll-behavior:auto!important;scroll-snap-type:none!impo
 html,body{scrollbar-width:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 
-/* The painted water and the boat share a single coordinate system. */
-.river-stage{
- position:sticky;top:0;
+/* Keep one continuous dusk view behind both river and venue. */
+.camera-layer.camera-river{inset:0;transform:none}
+.camera-layer.camera-river img{object-position:center 58%}
+.scene-river .camera-wash{
  background:radial-gradient(ellipse 54% 32% at 50% 28%,#fff2d9d9,transparent),
- linear-gradient(#f5c3b43b,transparent 62%,#49213422),
- url('/assets/valley/dusk.webp') center 58% / cover no-repeat;
- mask-image:linear-gradient(transparent,#000 6%,#000 95%,transparent)
+ linear-gradient(#f5c3b43b,transparent 62%,#49213422)
 }
+.river-stage{position:sticky;top:0;background:transparent}
+.river-stage .river-vessel,.river-stage .river-lanterns{
+ opacity:var(--water-visibility,0);
+ translate:0 var(--water-offset,0px)
+}
+.river-stage .river-controls{opacity:var(--control-visibility,1)}
 .river-vessel{
  --sail:0;--start:49%;--travel:29%;
  left:calc(var(--start) + var(--travel) * var(--sail));

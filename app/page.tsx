@@ -166,8 +166,7 @@ function RiverJourney({ready}:{ready:boolean}){
    tl.fromTo('.river-vessel',{'--sail':0},{'--sail':1,duration:1},0)
      .to('.river-intro',{y:-22,opacity:0,duration:.26},.24)
      .fromTo('.river-arrival',{y:24,opacity:0},{y:0,opacity:1,duration:.34},.62)
-     .to('.river-progress-fill',{scaleX:1,duration:1},0)
-     .to('.river-lanterns',{opacity:.85,duration:1},0);
+     .to('.river-progress-fill',{scaleX:1,duration:1},0);
 
    return()=>tl.kill()
   },el);
@@ -225,7 +224,19 @@ export default function Invitation(){
  useEffect(()=>{
   if(!opened)return;
   let raf=0;
-  const update=()=>{raf=0;const mid=window.innerHeight*.48;let found=0;for(let i=0;i<scenes.length;i++){const rect=document.getElementById(scenes[i].id)?.getBoundingClientRect();if(rect&&rect.top<=mid)found=i}if(found!==activeRef.current){activeRef.current=found;setActive(found)}};
+  const stage=document.querySelector<HTMLElement>('#river .river-stage');
+  const update=()=>{
+   raf=0;
+   if(stage){
+    const {top,height}=stage.getBoundingClientRect();
+    // Hold the hull at the waterline while the text scrolls away.
+    const distance=top/Math.max(1,height);
+    const visibility=Math.max(0,1-Math.abs(distance)/(distance < 0 ? .16 : .26));
+    stage.style.setProperty('--water-visibility',String(visibility));
+    stage.style.setProperty('--water-offset',visibility>0 ? -top+'px' : '0px');
+    stage.style.setProperty('--control-visibility',String(Math.max(0,Math.min(1,1+distance*6))));
+   }
+   const mid=window.innerHeight*.48;let found=0;for(let i=0;i<scenes.length;i++){const rect=document.getElementById(scenes[i].id)?.getBoundingClientRect();if(rect&&rect.top<=mid)found=i}if(found!==activeRef.current){activeRef.current=found;setActive(found)}};
   const onScroll=()=>{if(!raf)raf=requestAnimationFrame(update)};
   window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);update();
   return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('resize',onScroll);if(raf)cancelAnimationFrame(raf)}
@@ -248,7 +259,7 @@ export default function Invitation(){
  const gate=!opened;
  return <>
   <audio ref={audio} src={event.music} preload="none" loop aria-hidden="true"/>
-  <WorldCamera active={active}/>
+  <WorldCamera active={scenes[active].id==='venue' ? scenes.findIndex(scene=>scene.id==='river') : active}/>
   <main className="valley-story" inert={gate||gallery}>
     <header className={'journey-header '+(active===scenes.length-1?'header-night':'')}><a href="#dawn" aria-label="Return to the garden" onClick={e=>{e.preventDefault();goToChapter('dawn')}}><Monogram/></a><a href="#venue" className="details-link" onClick={e=>{e.preventDefault();goToChapter('venue')}}>Ceremony details <span className="hindi">· विवरण</span></a></header>
     <section className="chapter dawn-chapter" id="dawn">
