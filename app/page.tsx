@@ -334,7 +334,18 @@ export default function Invitation(){
        <h2>Until we meet</h2><Flourish/>
        <p className="night-message">Your presence will make our beautiful beginning even more special.</p>
        <p className="hindi" lang="hi">आपकी उपस्थिति हमारे लिए अनमोल है।</p>
-       <button ref={launch} className="diya-button" onClick={launchFireworks}><span aria-hidden="true" style={{fontSize:'1.4rem'}}>✧</span>{blessing?'Launch fireworks again':'Light up the sky'}</button>
+       <button ref={launch} className="diya-button sky-launch" onClick={launchFireworks}>
+        <svg className="burst-symbol" aria-hidden="true" viewBox="0 0 48 48" fill="none" strokeLinecap="round">
+         <g strokeWidth="2.6">{Array.from({length:12},(_,i)=><path key={i} transform={'rotate('+i*30+' 24 21)'} stroke={['#ffcb60','#ff8da5','#fff1b4'][i%3]} d={i%2?'M24 14V7':'M24 15V5 M24 2v.3'}/>)}</g>
+         <path stroke="#ffca70" strokeWidth="2.4" d="M20 46Q25 39 24 29"/><circle cx="24" cy="21" r="3.2" fill="#fff5cc"/>
+        </svg>
+        <span>{blessing?'Launch fireworks again':'Light up the sky'}</span>
+        <svg className="tap-symbol" aria-hidden="true" viewBox="0 0 48 52" fill="none">
+         <circle cx="20" cy="15" r="12" stroke="#ffd697" strokeWidth="2.3" className="tap-ripple"/>
+         <circle cx="20" cy="15" r="7" fill="#ffca7133" stroke="#ffd697" strokeWidth="2"/>
+         <path className="tap-hand" d="M15.8 32V15a4.2 4.2 0 0 1 8.4 0v9a4 4 0 0 1 7.3 1.5 4 4 0 0 1 7 2.4c3-1.2 6 .8 6 4.4v4.4c0 5.6-3.4 8.3-4.6 12H18.6L6.3 33.3c-2.8-4.3 2.3-8.1 5.7-5.1Z" fill="#fff1cb" stroke="#582338" strokeWidth="1.7" strokeLinejoin="round"/>
+        </svg>
+       </button>
        {blessing&&<p className="blessing-thanks" role="status" lang="hi">शुभ आशीर्वाद के लिए धन्यवाद।</p>}
        <div className="share-actions">
         <a className="button-night" href={event.portraitCard} download="Pragati-Shivam-Engagement.png"><Icon name="download"/> Save invitation card</a>
