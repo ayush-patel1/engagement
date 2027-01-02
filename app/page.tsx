@@ -276,7 +276,7 @@ export default function Invitation(){
     </section>
     <section className="chapter portrait-chapter" id="portrait">
       <div className="portrait-layout chapter-reveal">
-       <button className="portrait-frame" ref={galleryTrigger} onClick={()=>setGallery(true)} aria-label="View full engagement portrait"><img src={event.photographs[0]} alt="Watercolor illustration of a couple exchanging a ring by the Ganges"/><span className="portrait-zoom">View portrait</span></button>
+       <button className="portrait-frame" ref={galleryTrigger} onClick={()=>setGallery(true)} aria-label="View full engagement portrait"><img src={event.photographs[0]} alt="Shivam and Pragati exchanging rings"/><span className="portrait-zoom">View portrait</span></button>
        <div className="portrait-letter">
         <p className="hindi blessing" lang="hi">श्री गणेशाय नमः</p><Flourish/>
         <h2 lang="hi" className="hindi">सादर आमंत्रण</h2>
@@ -322,7 +322,7 @@ export default function Invitation(){
   </main>
   {gate&&<RibbonGate guest={guest} onFinish={finish} onReveal={startMusic}/>}
   {opened&&!gallery&&<button className={'music-control '+(active===scenes.length-1?'music-night':'')} aria-label={playing?'Mute music':'Play music'} aria-pressed={playing} onClick={toggleMusic}><Icon name={playing?'music':'mute'}/><span>{playing?'Music on':'Music off'}</span></button>}
-  {gallery&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Engagement portrait" onClick={close}><button ref={closeGallery} aria-label="Close portrait" onClick={close}><Icon name="close"/></button><img src={event.photographs[0]} alt="Illustrated ring exchange at sunset in Varanasi" onClick={e=>e.stopPropagation()}/></div>}
+  {gallery&&<div className="lightbox" role="dialog" aria-modal="true" aria-label="Engagement portrait" onClick={close}><button ref={closeGallery} aria-label="Close portrait" onClick={close}><Icon name="close"/></button><img src={event.photographs[0]} alt="Shivam and Pragati exchanging rings" onClick={e=>e.stopPropagation()}/></div>}
   {toast&&<div role="status" className="toast">{toast}</div>}
  </>
 }

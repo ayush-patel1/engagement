@@ -3,7 +3,7 @@ import {execFileSync} from 'node:child_process';
 import cfg from '../invitation.json' with {type:'json'};
 const dir='public/assets/';
 const tmp=fs.mkdtempSync('/tmp/engagement-card-');
-execFileSync('magick',[dir+'ring-exchange.webp',tmp+'/couple.png']);
+execFileSync('magick',[dir+'engagement-photo.webp',tmp+'/couple.png']);
 execFileSync('magick',[dir+'rings.webp',tmp+'/rings.png']);
 const couple='data:image/png;base64,'+fs.readFileSync(tmp+'/couple.png').toString('base64');
 const rings='data:image/png;base64,'+fs.readFileSync(tmp+'/rings.png').toString('base64');
@@ -22,8 +22,8 @@ const og=wrap(1200,630,`
  <image href="${rings}" xlink:href="${rings}" x="0" y="0" width="1200" height="630" preserveAspectRatio="xMidYMid slice" opacity=".13"/>
  <rect x="19" y="19" width="1162" height="592" fill="none" stroke="#b69060" stroke-width="2"/>
  <rect x="27" y="27" width="1146" height="576" fill="none" stroke="#d3ad7d"/>
- <rect x="777" y="42" width="390" height="546" rx="4" fill="#fff1de" stroke="#b48956" stroke-width="2"/>
- ${img(couple,790,50,364,532)}
+ <rect x="810" y="42" width="324" height="546" rx="4" fill="#fff1de" stroke="#b48956" stroke-width="2"/>
+ ${img(couple,821.3359375,50,301.328125,532)}
  ${txt(68,87,'सगाई समारोह',34,'Noto Serif Devanagari','#884c3a')}
  ${txt(68,129,'ENGAGEMENT INVITATION',22,'Cormorant Garamond','#8a5941','start','letter-spacing="3"')}
  ${rule(68,148,645)}
@@ -46,7 +46,7 @@ const portrait=wrap(1080,1920,`
  ${img(ganesha,478,48,124,112)}
  ${txt(540,185,'श्री गणेशाय नमः',37,'Noto Serif Devanagari','#90592c','middle')}
  ${txt(540,294,cfg.couple.join(' & '),93,'Great Vibes','#9c612d','middle')}
- ${img(couple,206,325,668,1002)}
+ ${img(couple,256.23046875,325,567.5390625,1002)}
  ${rule(175,1350,730)}
  ${txt(540,1410,date,56,'Cormorant Garamond','#714735','middle')}
  ${txt(540,1460,cfg.dateHindi,36,'Noto Serif Devanagari','#754b36','middle')}
@@ -59,7 +59,7 @@ const portrait=wrap(1080,1920,`
  ${txt(540,1792,'आपकी गरिमामयी उपस्थिति एवं आशीर्वाद सादर प्रार्थनीय है।',31,'Noto Serif Devanagari','#754b36','middle')}
  ${txt(540,1846,'With love and blessings from both families',32,'Cormorant Garamond','#754b36','middle')}
  `);
-for(const [file,svg] of (process.argv.includes('--card-only')?[['illustrated-card-11am',portrait]]:process.argv.includes('--preview-only')?[['illustrated-preview-11am',og]]:[['illustrated-preview-11am',og],['illustrated-card-11am',portrait]])){
+for(const [file,svg] of (process.argv.includes('--card-only')?[['photo-card',portrait]]:process.argv.includes('--preview-only')?[['photo-preview',og]]:[['photo-preview',og],['photo-card',portrait]])){
  fs.writeFileSync(tmp+'/'+file+'.svg',svg);
  execFileSync('inkscape',[tmp+'/'+file+'.svg','--export-type=png','--export-filename='+dir+file+'.png'],{stdio:'inherit'});
 }
