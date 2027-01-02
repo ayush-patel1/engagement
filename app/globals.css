@@ -700,3 +700,49 @@ html:has(.ribbon-gate){scroll-behavior:auto!important;scroll-snap-type:none!impo
 
 html,body{scrollbar-width:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* The painted water and the boat share a single coordinate system. */
+.river-stage{
+ position:sticky;top:0;
+ background:radial-gradient(ellipse 54% 32% at 50% 28%,#fff2d9d9,transparent),
+ linear-gradient(#f5c3b43b,transparent 62%,#49213422),
+ url('/assets/valley/dusk.webp') center 58% / cover no-repeat;
+ mask-image:linear-gradient(transparent,#000 6%,#000 95%,transparent)
+}
+.river-vessel{
+ --sail:0;--start:47%;--travel:31%;
+ left:calc(var(--start) + var(--travel) * var(--sail));
+ top:72%;width:min(32vw,43svh,460px);aspect-ratio:2/1;
+ transform:translate(-50%,-91%);transform-origin:50% 91%;will-change:left;
+}
+.boat-bob{transform-origin:50% 91%;animation:water-rock 4s ease-in-out infinite}
+@keyframes water-rock{0%,100%{transform:rotate(-.35deg)}50%{transform:rotate(.35deg)}}
+.boat-hull{width:100%;filter:drop-shadow(0 1px 1px #47243199);clip-path:inset(0 0 9% 0)}
+.boat-reflection{
+ left:0;top:0;height:100%;transform-origin:50% 91%;
+ transform:scaleY(-.42) skewX(-6deg);clip-path:inset(0 0 9% 0);opacity:.36;filter:blur(2px) saturate(.85);
+ mask-image:linear-gradient(to bottom,transparent 14%,#000 91%,#000);
+}
+.river-vessel::after{content:"";position:absolute;z-index:2;left:6%;width:78%;top:88%;height:7%;
+ background:radial-gradient(ellipse,#4a2736ac,transparent 70%);pointer-events:none}
+.river-wake{top:90%;left:-29%;width:115%;height:16%;transform-origin:50% 0;opacity:.85}
+.river-wake i{top:0;left:18%;right:0;height:32%;border:none;border-top:1.5px solid #ffedc9db;transform:none;filter:none;animation:stern-ripples 2.8s linear infinite}
+.river-wake i:nth-child(2){top:3%;left:15%;right:4%;animation-delay:-.93s}
+.river-wake i:nth-child(3){top:4%;left:10%;right:10%;animation-delay:-1.86s}
+@keyframes stern-ripples{0%{transform:translate(2%,0) scaleX(.84);opacity:0}22%{opacity:.95}100%{transform:translate(-20%,160%) scaleX(1.12);opacity:0}}
+@media(max-aspect-ratio:1/1){
+ .river-vessel{--start:50%;--travel:24%;width:min(45vw,30svh);top:72%}
+ .river-intro,.river-arrival{top:12%}
+}
+@media(max-aspect-ratio:1/2){
+ .river-vessel{--start:43%;--travel:29%;width:51vw;top:73%}
+}
+@media(max-height:720px){.river-stage .river-controls{bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(max-height:570px){
+ .river-stage .river-controls{bottom:8px;left:21%}
+ .river-stage .next-chapter{min-height:48px;min-width:0;padding:7px 13px;font-size:.86rem}
+ .river-intro,.river-arrival{top:12%}
+ .river-intro h2,.river-arrival h2{font-size:10svh}
+ .river-intro .flourish,.river-arrival .flourish{display:none}
+}
+@media(prefers-reduced-motion:reduce){.river-vessel{--sail:.55;scale:1}.boat-bob,.river-wake i{animation:none}}
